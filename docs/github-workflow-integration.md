@@ -1,5 +1,7 @@
 # Rolling out the Veracode GitHub Workflow Integration
 
+**English** | [Español](es/github-workflow-integration.md)
+
 > **Community tools.** Not official Veracode products and not covered by Veracode Technical Support.
 
 The [Veracode GitHub Workflow Integration](https://docs.veracode.com/r/GitHub_Workflow_Integration_for_Repo_Scanning) scans repos centrally from one `veracode` repo per GitHub org, which runs the workflows from [veracode/github-actions-integration](https://github.com/veracode/github-actions-integration). The Veracode Workflow App starts those workflows on pushes, PRs and issue triggers. Application repos don't need any workflow files.
