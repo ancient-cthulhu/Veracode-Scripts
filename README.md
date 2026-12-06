@@ -121,39 +121,6 @@ The first four tools set up and maintain the [Veracode GitHub Workflow Integrati
 | [veracode-tenant-audit](https://github.com/ancient-cthulhu/veracode-tenant-audit) | Audits identity, RBAC, team segregation, stale or privileged accounts and SSO/IP restrictions, with optional identity drift detection. Outputs CSV evidence and an HTML report. | CLI | Read-only |
 | [vrm-toolbox](https://github.com/ancient-cthulhu/vrm-toolbox) | Creates a Veracode Risk Manager application for each Veracode application profile asset and links them 1-to-1. | CLI | Veracode Risk Manager |
 
-## Requirements
-
-| Tool | Python | Veracode account | Other access |
-|---|---|---|---|
-| Workflow-App-Bulk-Enterprise-Integration | 3.9+ | **Human** Administrator, plus an API service account for the org secrets | Classic GitHub PAT from an org owner, git 2.31+ |
-| Workflow-App-per-Lang-Override | 3.9+ | None | GitHub token or `gh auth login` |
-| Workflow-App-Bulk-Scan-Trigger | 3.9+ | Only for `--veracode-skip-existing` | `gh` CLI v2+, a PAT (not the Actions `GITHUB_TOKEN`) |
-| Workflow-App-Upstream-Sync | 3.10+ | None | Fine-grained PAT: Contents, Pull requests, Workflows read/write; git |
-| GitLab-Workflow-App-Bulk-Scan-Trigger | 3.9+ | Only for profile checks | GitLab token, Reporter (Maintainer to enable Issues) |
-| Veracode-Jenkins-Bulk-Integration | n/a | API credentials, SCA agent token | Jenkins with Docker agents, GitHub PAT with `repo` and `read:org` |
-| Veracode-Pipeline-Inject | 3.9+ | Repo secrets `VERACODE_API_ID`, `VERACODE_API_KEY`, `SRCCLR_API_TOKEN` | GitHub token with `workflow` scope |
-| pipeline-examples | n/a | API credentials, SCA agent token | Java 8+ on the runner |
-| veracode-gitlab-scan-link | 3.10+ (runner image) | Results API | GitLab 17.0+ (16.11+ via `include: project`) |
-| Veracode-baseline-and-mitigation-management-for-pipeline-scans | n/a | API credentials | Baseline repo, fine-grained token with write access to it |
-| Workflow-App-PR-Break-on-Severity | 3.8+ (runner) | Existing integration secrets | None |
-| Workflow-App-PDF-Report-Helper | Runner default | None | None (uses the integration's token) |
-| Veracode-Bitbucket-Code-Insights | 3.10+ | Results API (+ Upload and Scan API for the scan step) | Bitbucket token |
-| Veracode-All-Findings-Extract | 3.9+ | Results API, or Reviewer / Security Lead | None |
-| Veracode-Reporting-API-Portfolio-Report | 3.10+ | Reporting API role, with the Reporting API enabled by Veracode Support | None |
-| Veracode-Simple-Scan-Compare | 3.9+ | Results API, or Reviewer / Security Lead | None |
-| bulk-scan-health-py | 3.11+ | Reviewer / Security Lead (Results API for service accounts) | None |
-| Veracode-IaC-Extract | 3.9+ | Reviewer with Container/IaC access | None |
-| Veracode-IaC-Mitigation-Tracker | Runner | API service account with Container/IaC access | Private GitHub repo with Actions |
-| Veracode-Platform-SBOM-Fetcher | 3.8+ | API credentials | A scan from the last 13 months |
-| Veracode-SBOM-Trim | 3.9+ | None (offline) | None |
-| Veracode-VEX-Generator | 3.9+ | None (offline) | SBOM and findings exports |
-| Veracode-SCA-Project-Auto-Linker | 3.9+ | **Human** Security Lead, Workspace Administrator or Workspace Editor | None |
-| Veracode-SCA-AB-project-default-branch | 3.9+ | **Human** Security Lead, Workspace Administrator or Workspace Editor | None |
-| Veracode-SCA-Risk-Update-Advisor-Report | 3.10+ | **Human** user with workspace access | None |
-| Veracode-Admin-Manager | 3.9+ | Administrator or Admin API | None |
-| veracode-tenant-audit | 3.9+ | Admin API | None |
-| vrm-toolbox | 3.6+ | Veracode Risk Manager access | None |
-
 ## How the tools fit together
 
 **GitHub Workflow Integration lifecycle.** Step-by-step commands are in the [rollout guide](docs/github-workflow-integration.md).
