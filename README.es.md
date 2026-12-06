@@ -22,7 +22,6 @@ Esta página reúne scripts, plantillas de CI y complementos de GitHub Actions p
 | Quiero... | Empieza con |
 |---|---|
 | Desplegar el escaneo de Veracode en todos los repositorios de muchas organizaciones de GitHub | [Guía de despliegue de la GitHub Workflow Integration](docs/es/github-workflow-integration.md) |
-| Añadir escaneos de Veracode al workflow de GitHub Actions de cada repositorio | [Veracode-Pipeline-Inject](https://github.com/ancient-cthulhu/Veracode-Pipeline-Inject) |
 | Copiar un pipeline listo para mi plataforma de CI | [pipeline-examples](https://github.com/ancient-cthulhu/pipeline-examples) |
 | Fallar las PR solo por hallazgos nuevos o por encima de una severidad | [Gestión de baselines](https://github.com/ancient-cthulhu/Veracode-baseline-and-mitigation-management-for-pipeline-scans), [PR-Break-on-Severity](https://github.com/ancient-cthulhu/Workflow-App-PR-Break-on-Severity) |
 | Mostrar los hallazgos a los desarrolladores dentro de sus PR | [PDF-Report-Helper](https://github.com/ancient-cthulhu/Workflow-App-PDF-Report-Helper) (GitHub), [Bitbucket-Code-Insights](https://github.com/ancient-cthulhu/Veracode-Bitbucket-Code-Insights) (Bitbucket) |
@@ -36,7 +35,7 @@ Esta página reúne scripts, plantillas de CI y complementos de GitHub Actions p
 
 | Plataforma | Herramientas |
 |---|---|
-| **GitHub** | [Bulk-Enterprise-Integration](https://github.com/ancient-cthulhu/Workflow-App-Bulk-Enterprise-Integration), [per-Lang-Override](https://github.com/ancient-cthulhu/Workflow-App-per-Lang-Override), [Bulk-Scan-Trigger](https://github.com/ancient-cthulhu/Workflow-App-Bulk-Scan-Trigger), [Upstream-Sync](https://github.com/ancient-cthulhu/Workflow-App-Upstream-Sync), [PR-Break-on-Severity](https://github.com/ancient-cthulhu/Workflow-App-PR-Break-on-Severity), [PDF-Report-Helper](https://github.com/ancient-cthulhu/Workflow-App-PDF-Report-Helper), [Pipeline-Inject](https://github.com/ancient-cthulhu/Veracode-Pipeline-Inject), [Gestión de baselines](https://github.com/ancient-cthulhu/Veracode-baseline-and-mitigation-management-for-pipeline-scans), [IaC-Mitigation-Tracker](https://github.com/ancient-cthulhu/Veracode-IaC-Mitigation-Tracker) |
+| **GitHub** | [Bulk-Enterprise-Integration](https://github.com/ancient-cthulhu/Workflow-App-Bulk-Enterprise-Integration), [per-Lang-Override](https://github.com/ancient-cthulhu/Workflow-App-per-Lang-Override), [Bulk-Scan-Trigger](https://github.com/ancient-cthulhu/Workflow-App-Bulk-Scan-Trigger), [Upstream-Sync](https://github.com/ancient-cthulhu/Workflow-App-Upstream-Sync), [PR-Break-on-Severity](https://github.com/ancient-cthulhu/Workflow-App-PR-Break-on-Severity), [PDF-Report-Helper](https://github.com/ancient-cthulhu/Workflow-App-PDF-Report-Helper), [Gestión de baselines](https://github.com/ancient-cthulhu/Veracode-baseline-and-mitigation-management-for-pipeline-scans), [IaC-Mitigation-Tracker](https://github.com/ancient-cthulhu/Veracode-IaC-Mitigation-Tracker) |
 | **GitLab** | [GitLab-Workflow-App-Bulk-Scan-Trigger](https://github.com/ancient-cthulhu/GitLab-Workflow-App-Bulk-Scan-Trigger), [veracode-gitlab-scan-link](https://github.com/ancient-cthulhu/veracode-gitlab-scan-link) |
 | **Bitbucket** | [Veracode-Bitbucket-Code-Insights](https://github.com/ancient-cthulhu/Veracode-Bitbucket-Code-Insights) |
 | **Jenkins** | [Veracode-Jenkins-Bulk-Integration](https://github.com/ancient-cthulhu/Veracode-Jenkins-Bulk-Integration), [Bitbucket-Code-Insights](https://github.com/ancient-cthulhu/Veracode-Bitbucket-Code-Insights) |
@@ -73,7 +72,6 @@ Las cuatro primeras herramientas configuran y mantienen la [Veracode GitHub Work
 
 | Herramienta | Qué hace | Tipo | Modifica |
 |---|---|---|---|
-| [Veracode-Pipeline-Inject](https://github.com/ancient-cthulhu/Veracode-Pipeline-Inject) | Elige los escaneos adecuados para cada repositorio y añade jobs de SAST, SCA e IaC/Secrets a su workflow de GitHub Actions en una rama nueva. Comprueba que los jobs originales no cambian, y `--remove` deshace el cambio. | CLI | GitHub (ramas) |
 | [pipeline-examples](https://github.com/ancient-cthulhu/pipeline-examples) | Pipelines de referencia para GitHub Actions, GitLab, Bitbucket, Azure DevOps, AWS CodeBuild y Jenkins. Todos siguen la misma estrategia: Pipeline Scan en ramas y PR, Policy Scan en la rama por defecto, SCA e IaC en cada ejecución. En inglés y en español. | Template | Nada |
 | [veracode-gitlab-scan-link](https://github.com/ancient-cthulhu/veracode-gitlab-scan-link) | Muestra el enlace de la plataforma Veracode del build de Upload and Scan que el pipeline acaba de enviar. Solo para escaneos de política y de sandbox. | Component | Solo lectura |
 
@@ -131,7 +129,6 @@ Las cuatro primeras herramientas configuran y mantienen la [Veracode GitHub Work
 | Workflow-App-Upstream-Sync | 3.10+ | Ninguna | PAT fine-grained: Contents, Pull requests y Workflows de lectura y escritura; git |
 | GitLab-Workflow-App-Bulk-Scan-Trigger | 3.9+ | Solo para comprobar perfiles | Token de GitLab con rol Reporter (Maintainer para habilitar Issues) |
 | Veracode-Jenkins-Bulk-Integration | n/a | Credenciales de API, token de agente de SCA | Jenkins con agentes Docker, PAT de GitHub con `repo` y `read:org` |
-| Veracode-Pipeline-Inject | 3.9+ | Secrets del repositorio `VERACODE_API_ID`, `VERACODE_API_KEY`, `SRCCLR_API_TOKEN` | Token de GitHub con el scope `workflow` |
 | pipeline-examples | n/a | Credenciales de API, token de agente de SCA | Java 8+ en el runner |
 | veracode-gitlab-scan-link | 3.10+ (imagen del runner) | Results API | GitLab 17.0+ (16.11+ con `include: project`) |
 | Veracode-baseline-and-mitigation-management-for-pipeline-scans | n/a | Credenciales de API | Repositorio de baselines y un token fine-grained con escritura en él |
@@ -178,7 +175,6 @@ flowchart LR
 
 - **Hallazgos de IaC:** IaC-Extract sirve para exportaciones puntuales. IaC-Mitigation-Tracker sigue los hallazgos en el tiempo y gestiona mitigaciones.
 - **Exportaciones de hallazgos:** All-Findings-Extract es la exportación completa por hallazgo. El Portfolio Report es más rápido, pero solo ve los hallazgos actualizados en los últimos seis meses.
-- **Detección de escaneos por repositorio:** Pipeline-Inject reutiliza la detección de per-Lang-Override, así que ambas herramientas coinciden en qué escaneos encajan en cada repositorio.
 
 ## Limitaciones
 
