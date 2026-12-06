@@ -4,16 +4,16 @@
 
 > **Herramientas de la comunidad.** No son productos oficiales de Veracode y no están cubiertas por el soporte técnico de Veracode.
 
-La [Veracode GitHub Workflow Integration](https://docs.veracode.com/r/GitHub_Workflow_Integration_for_Repo_Scanning) escanea los repositorios de forma centralizada desde un repositorio `veracode` por organización de GitHub, que ejecuta los workflows de [veracode/github-actions-integration](https://github.com/veracode/github-actions-integration). La Veracode Workflow App lanza esos workflows en los push, en las PR y con las issues de disparo. Los repositorios de aplicación no necesitan ningún archivo de workflow.
+La [Veracode GitHub Workflow Integration](https://docs.veracode.com/r/GitHub_Workflow_Integration_for_Repo_Scanning) escanea los repositorios de forma centralizada desde un repositorio `veracode` por organización de GitHub, que ejecuta los workflows de [veracode/github-actions-integration](https://github.com/veracode/github-actions-integration). La Veracode Workflow App lanza esos workflows en los push, en las PR y con las issues. Los repositorios no necesitan ningún archivo de workflow/actions.
 
 Las herramientas de abajo cubren cada etapa a escala. Todas tienen un modo de prueba (dry run): ejecútalo primero y haz un piloto en una organización antes de seguir con las demás.
 
 | Etapa | Herramienta | Cuándo |
 |---|---|---|
 | 1. Configurar cada organización | [Workflow-App-Bulk-Enterprise-Integration](https://github.com/ancient-cthulhu/Workflow-App-Bulk-Enterprise-Integration) | Una vez por organización, y de nuevo para las organizaciones nuevas |
-| 2. Instalar la Workflow App | Interfaz de GitHub | Una vez por organización |
+| 2. Instalar la Workflow App | El script genera los links para cada organizacion. | Una vez por organización. |
 | 3. Omitir los escaneos que no aplican | [Workflow-App-per-Lang-Override](https://github.com/ancient-cthulhu/Workflow-App-per-Lang-Override) | Antes del primer escaneo, y después de forma periódica |
-| 4. Lanzar los primeros escaneos | [Workflow-App-Bulk-Scan-Trigger](https://github.com/ancient-cthulhu/Workflow-App-Bulk-Scan-Trigger) | Una vez, y después para los repositorios desactualizados |
+| 4. Lanzar escaneos a escala | [Workflow-App-Bulk-Scan-Trigger](https://github.com/ancient-cthulhu/Workflow-App-Bulk-Scan-Trigger) | Una vez para tener un baseline, y después para los repositorios desactualizados |
 | 5. Complementos opcionales | [PR-Break-on-Severity](https://github.com/ancient-cthulhu/Workflow-App-PR-Break-on-Severity), [PDF-Report-Helper](https://github.com/ancient-cthulhu/Workflow-App-PDF-Report-Helper) | Una vez, copiados en el repositorio `veracode` |
 | 6. Mantenerse al día | [Workflow-App-Upstream-Sync](https://github.com/ancient-cthulhu/Workflow-App-Upstream-Sync) | Después de cada release de Veracode |
 
@@ -21,11 +21,10 @@ Las herramientas de abajo cubren cada etapa a escala. Todas tienen un modo de pr
 
 | Cuenta | La usa | Notas |
 |---|---|---|
-| PAT clásico de GitHub de un owner de la organización | Etapa 1 | La lista completa de scopes está en el README de Bulk-Enterprise-Integration. |
-| PAT de GitHub (dedicado) | Etapas 3 y 4 | No reutilices el token de la Workflow App. Un `GITHUB_TOKEN` de Actions no puede lanzar los workflows. |
+| PAT clásico de GitHub de un owner de la organización | Etapa 1,3 y 4 | La lista completa de scopes está en el README de Bulk-Enterprise-Integration. |
 | PAT fine-grained de GitHub | Etapa 6 | Contents, Pull requests y Workflows de lectura y escritura en los repositorios `veracode`. |
 | Administrator **humano** de Veracode | Etapa 1 | Crea equipos, workspaces y agentes de SCA. Nunca se guarda en GitHub. |
-| Cuenta de servicio de API de Veracode | Etapa 1 → secrets de la organización | Se guarda en los secrets `VERACODE_API_ID` / `VERACODE_API_KEY` de la organización, que usan los escaneos. |
+| Cuenta de servicio de API de Veracode | Etapa 1 → secrets de la organización | Se guarda en los secrets `VERACODE_API_ID` / `VERACODE_API_KEY` / `VERACODE-AGENT-TOKEN` de la organización, que usan los escaneos. |
 
 En organizaciones con SAML SSO, autoriza cada token en cada organización.
 
@@ -87,7 +86,7 @@ python script.py --org-file orgs.txt --stale-days 30 --veracode-skip-existing \
   --workers 5 --create-interval 25 --max-inflight 15 --batch-size 50 --batch-pause 1200
 ```
 
-Las issues de disparo solo funcionan si `veracode.yml` tiene `issues.trigger: true` y el texto de la issue coincide con el comando configurado. Elimina las issues sobrantes con `--delete`.
+Las issues solo funcionan si `veracode.yml` tiene `issues.trigger: true` y el texto de la issue coincide con el comando configurado. Elimina las issues sobrantes con `--delete`.
 
 ## 5. Complementos opcionales
 
