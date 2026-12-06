@@ -11,7 +11,7 @@ Las herramientas de abajo cubren cada etapa a escala. Todas tienen un modo de pr
 | Etapa | Herramienta | Cuándo |
 |---|---|---|
 | 1. Configurar cada organización | [Workflow-App-Bulk-Enterprise-Integration](https://github.com/ancient-cthulhu/Workflow-App-Bulk-Enterprise-Integration) | Una vez por organización, y de nuevo para las organizaciones nuevas |
-| 2. Instalar la Workflow App | El script genera los links para cada organizacion. | Una vez por organización. |
+| 2. Instalar la Workflow App | El script genera los links para cada organización. | Una vez por organización. |
 | 3. Omitir los escaneos que no aplican | [Workflow-App-per-Lang-Override](https://github.com/ancient-cthulhu/Workflow-App-per-Lang-Override) | Antes del primer escaneo, y después de forma periódica |
 | 4. Lanzar escaneos a escala | [Workflow-App-Bulk-Scan-Trigger](https://github.com/ancient-cthulhu/Workflow-App-Bulk-Scan-Trigger) | Una vez para tener un baseline, y después para los repositorios desactualizados |
 | 5. Complementos opcionales | [PR-Break-on-Severity](https://github.com/ancient-cthulhu/Workflow-App-PR-Break-on-Severity), [PDF-Report-Helper](https://github.com/ancient-cthulhu/Workflow-App-PDF-Report-Helper) | Una vez, copiados en el repositorio `veracode` |
@@ -24,7 +24,7 @@ Las herramientas de abajo cubren cada etapa a escala. Todas tienen un modo de pr
 | PAT clásico de GitHub de un owner de la organización | Etapa 1,3 y 4 | La lista completa de scopes está en el README de Bulk-Enterprise-Integration. |
 | PAT fine-grained de GitHub | Etapa 6 | Contents, Pull requests y Workflows de lectura y escritura en los repositorios `veracode`. |
 | Administrator **humano** de Veracode | Etapa 1 | Crea equipos, workspaces y agentes de SCA. Nunca se guarda en GitHub. |
-| Cuenta de servicio de API de Veracode | Etapa 1 → secrets de la organización | Se guarda en los secrets `VERACODE_API_ID` / `VERACODE_API_KEY` / `VERACODE-AGENT-TOKEN` de la organización, que usan los escaneos. |
+| Cuenta de servicio de API de Veracode | Etapa 1 → secrets de la organización | Se guarda en los secrets `VERACODE_API_ID` / `VERACODE_API_KEY` / `VERACODE_AGENT_TOKEN` de la organización, que usan los escaneos. |
 
 En organizaciones con SAML SSO, autoriza cada token en cada organización.
 
@@ -117,6 +117,6 @@ Cada PR indica si es *seguro hacer merge* o si hay que *corregir antes del merge
 
 ## ¿No usas la Workflow Integration?
 
-- Para añadir los escaneos al workflow de GitHub Actions de cada repositorio, usa [Veracode-Pipeline-Inject](https://github.com/ancient-cthulhu/Veracode-Pipeline-Inject).
+- Para añadir los escaneos al pipeline de cada repositorio, copia de [pipeline-examples](https://github.com/ancient-cthulhu/pipeline-examples).
 - En GitLab, usa [GitLab-Workflow-App-Bulk-Scan-Trigger](https://github.com/ancient-cthulhu/GitLab-Workflow-App-Bulk-Scan-Trigger) con la Veracode GitLab Workflow Integration.
 - En Jenkins, usa [Veracode-Jenkins-Bulk-Integration](https://github.com/ancient-cthulhu/Veracode-Jenkins-Bulk-Integration).
