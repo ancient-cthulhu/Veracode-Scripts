@@ -4,16 +4,16 @@
 
 > **Community tools.** Not official Veracode products and not covered by Veracode Technical Support.
 
-The [Veracode GitHub Workflow Integration](https://docs.veracode.com/r/GitHub_Workflow_Integration_for_Repo_Scanning) scans repos centrally from one `veracode` repo per GitHub org, which runs the workflows from [veracode/github-actions-integration](https://github.com/veracode/github-actions-integration). The Veracode Workflow App starts those workflows on pushes, PRs and issue triggers. Application repos don't need any workflow files.
+The [Veracode GitHub Workflow Integration](https://docs.veracode.com/r/GitHub_Workflow_Integration_for_Repo_Scanning) scans repos centrally from one `veracode` repo per GitHub org, which runs the workflows from [veracode/github-actions-integration](https://github.com/veracode/github-actions-integration). The Veracode Workflow App starts those workflows on pushes, PRs and issues. Repos don't need any workflow/actions files.
 
 The tools below handle each stage at scale. Every one has a dry-run mode, so run that first, then pilot on one org before rolling out to the rest.
 
 | Stage | Tool | Run it |
 |---|---|---|
 | 1. Set up each org | [Workflow-App-Bulk-Enterprise-Integration](https://github.com/ancient-cthulhu/Workflow-App-Bulk-Enterprise-Integration) | Once per org, and again for new orgs |
-| 2. Install the Workflow App | GitHub UI | Once per org |
+| 2. Install the Workflow App | The script generates the install links for each org. | Once per org. |
 | 3. Skip scans that don't apply | [Workflow-App-per-Lang-Override](https://github.com/ancient-cthulhu/Workflow-App-per-Lang-Override) | Before the first scan, then on a schedule |
-| 4. Trigger the first scans | [Workflow-App-Bulk-Scan-Trigger](https://github.com/ancient-cthulhu/Workflow-App-Bulk-Scan-Trigger) | Once, then for stale repos |
+| 4. Trigger scans at scale | [Workflow-App-Bulk-Scan-Trigger](https://github.com/ancient-cthulhu/Workflow-App-Bulk-Scan-Trigger) | Once to get a baseline, then for stale repos |
 | 5. Optional add-ons | [PR-Break-on-Severity](https://github.com/ancient-cthulhu/Workflow-App-PR-Break-on-Severity), [PDF-Report-Helper](https://github.com/ancient-cthulhu/Workflow-App-PDF-Report-Helper) | Once, copied into the `veracode` repo |
 | 6. Stay current | [Workflow-App-Upstream-Sync](https://github.com/ancient-cthulhu/Workflow-App-Upstream-Sync) | After each Veracode release |
 
@@ -21,11 +21,10 @@ The tools below handle each stage at scale. Every one has a dry-run mode, so run
 
 | Account | Used by | Notes |
 |---|---|---|
-| GitHub classic PAT from an org owner | Stage 1 | The full scope list is in the Bulk-Enterprise-Integration README. |
-| GitHub PAT (dedicated) | Stages 3, 4 | Don't reuse the Workflow App's token. An Actions `GITHUB_TOKEN` can't trigger the workflows. |
+| GitHub classic PAT from an org owner | Stages 1, 3 and 4 | The full scope list is in the Bulk-Enterprise-Integration README. |
 | Fine-grained GitHub PAT | Stage 6 | Contents, Pull requests and Workflows read/write on the `veracode` repos. |
 | Veracode **human** Administrator | Stage 1 | Creates teams, SCA workspaces and agents. Never stored in GitHub. |
-| Veracode API service account | Stage 1 → org secrets | Stored as the `VERACODE_API_ID` / `VERACODE_API_KEY` org secrets that the scans use. |
+| Veracode API service account | Stage 1 → org secrets | Stored as the `VERACODE_API_ID` / `VERACODE_API_KEY` / `VERACODE_AGENT_TOKEN` org secrets that the scans use. |
 
 For SAML SSO orgs, authorize every token for each org.
 
@@ -87,7 +86,7 @@ python script.py --org-file orgs.txt --stale-days 30 --veracode-skip-existing \
   --workers 5 --create-interval 25 --max-inflight 15 --batch-size 50 --batch-pause 1200
 ```
 
-Trigger issues only work when `veracode.yml` has `issues.trigger: true` and the issue text matches the configured command. Remove leftover issues with `--delete`.
+Issues only work when `veracode.yml` has `issues.trigger: true` and the issue text matches the configured command. Remove leftover issues with `--delete`.
 
 ## 5. Optional add-ons
 
@@ -118,6 +117,6 @@ Each PR is marked either *safe to merge* or *fix before merging*. `--revert --ap
 
 ## Not using the Workflow Integration?
 
-- To add scans to each repo's own GitHub Actions workflow instead, use [Veracode-Pipeline-Inject](https://github.com/ancient-cthulhu/Veracode-Pipeline-Inject).
+- To add scans to each repo's own pipeline instead, copy from [pipeline-examples](https://github.com/ancient-cthulhu/pipeline-examples).
 - On GitLab, use [GitLab-Workflow-App-Bulk-Scan-Trigger](https://github.com/ancient-cthulhu/GitLab-Workflow-App-Bulk-Scan-Trigger) with the Veracode GitLab Workflow Integration.
 - On Jenkins, use [Veracode-Jenkins-Bulk-Integration](https://github.com/ancient-cthulhu/Veracode-Jenkins-Bulk-Integration).

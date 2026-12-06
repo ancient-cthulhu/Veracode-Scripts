@@ -22,7 +22,6 @@ This page gives you scripts, CI templates and GitHub Actions add-ons that roll o
 | I want to... | Start with |
 |---|---|
 | Roll out Veracode scanning to every repo in many GitHub orgs | [GitHub Workflow Integration rollout guide](docs/github-workflow-integration.md) |
-| Add Veracode scans to each repo's own GitHub Actions workflow | [Veracode-Pipeline-Inject](https://github.com/ancient-cthulhu/Veracode-Pipeline-Inject) |
 | Copy a ready-made pipeline for my CI platform | [pipeline-examples](https://github.com/ancient-cthulhu/pipeline-examples) |
 | Fail PRs only on new findings, or above a severity | [Baseline management](https://github.com/ancient-cthulhu/Veracode-baseline-and-mitigation-management-for-pipeline-scans), [PR-Break-on-Severity](https://github.com/ancient-cthulhu/Workflow-App-PR-Break-on-Severity) |
 | Show findings to developers inside their PRs | [PDF-Report-Helper](https://github.com/ancient-cthulhu/Workflow-App-PDF-Report-Helper) (GitHub), [Bitbucket-Code-Insights](https://github.com/ancient-cthulhu/Veracode-Bitbucket-Code-Insights) (Bitbucket) |
@@ -36,7 +35,7 @@ This page gives you scripts, CI templates and GitHub Actions add-ons that roll o
 
 | Platform | Tools |
 |---|---|
-| **GitHub** | [Bulk-Enterprise-Integration](https://github.com/ancient-cthulhu/Workflow-App-Bulk-Enterprise-Integration), [per-Lang-Override](https://github.com/ancient-cthulhu/Workflow-App-per-Lang-Override), [Bulk-Scan-Trigger](https://github.com/ancient-cthulhu/Workflow-App-Bulk-Scan-Trigger), [Upstream-Sync](https://github.com/ancient-cthulhu/Workflow-App-Upstream-Sync), [PR-Break-on-Severity](https://github.com/ancient-cthulhu/Workflow-App-PR-Break-on-Severity), [PDF-Report-Helper](https://github.com/ancient-cthulhu/Workflow-App-PDF-Report-Helper), [Pipeline-Inject](https://github.com/ancient-cthulhu/Veracode-Pipeline-Inject), [Baseline management](https://github.com/ancient-cthulhu/Veracode-baseline-and-mitigation-management-for-pipeline-scans), [IaC-Mitigation-Tracker](https://github.com/ancient-cthulhu/Veracode-IaC-Mitigation-Tracker) |
+| **GitHub** | [Bulk-Enterprise-Integration](https://github.com/ancient-cthulhu/Workflow-App-Bulk-Enterprise-Integration), [per-Lang-Override](https://github.com/ancient-cthulhu/Workflow-App-per-Lang-Override), [Bulk-Scan-Trigger](https://github.com/ancient-cthulhu/Workflow-App-Bulk-Scan-Trigger), [Upstream-Sync](https://github.com/ancient-cthulhu/Workflow-App-Upstream-Sync), [PR-Break-on-Severity](https://github.com/ancient-cthulhu/Workflow-App-PR-Break-on-Severity), [PDF-Report-Helper](https://github.com/ancient-cthulhu/Workflow-App-PDF-Report-Helper), [Baseline management](https://github.com/ancient-cthulhu/Veracode-baseline-and-mitigation-management-for-pipeline-scans), [IaC-Mitigation-Tracker](https://github.com/ancient-cthulhu/Veracode-IaC-Mitigation-Tracker) |
 | **GitLab** | [GitLab-Workflow-App-Bulk-Scan-Trigger](https://github.com/ancient-cthulhu/GitLab-Workflow-App-Bulk-Scan-Trigger), [veracode-gitlab-scan-link](https://github.com/ancient-cthulhu/veracode-gitlab-scan-link) |
 | **Bitbucket** | [Veracode-Bitbucket-Code-Insights](https://github.com/ancient-cthulhu/Veracode-Bitbucket-Code-Insights) |
 | **Jenkins** | [Veracode-Jenkins-Bulk-Integration](https://github.com/ancient-cthulhu/Veracode-Jenkins-Bulk-Integration), [Bitbucket-Code-Insights](https://github.com/ancient-cthulhu/Veracode-Bitbucket-Code-Insights) |
@@ -73,7 +72,6 @@ The first four tools set up and maintain the [Veracode GitHub Workflow Integrati
 
 | Tool | What it does | Type | Changes |
 |---|---|---|---|
-| [Veracode-Pipeline-Inject](https://github.com/ancient-cthulhu/Veracode-Pipeline-Inject) | Picks the scans that fit each repo and adds SAST, SCA and IaC/Secrets jobs to its existing GitHub Actions workflow on a new branch. Checks that the original jobs are unchanged, and `--remove` undoes it. | CLI | GitHub (branches) |
 | [pipeline-examples](https://github.com/ancient-cthulhu/pipeline-examples) | Reference pipelines for GitHub Actions, GitLab, Bitbucket, Azure DevOps, AWS CodeBuild and Jenkins. All follow the same strategy: Pipeline Scan on branches and PRs, Policy Scan on the default branch, SCA and IaC on every run. English and Spanish. | Template | Nothing |
 | [veracode-gitlab-scan-link](https://github.com/ancient-cthulhu/veracode-gitlab-scan-link) | Prints the Veracode Platform link for the Upload and Scan build the pipeline just submitted. Policy and sandbox scans only. | Component | Read-only |
 
@@ -131,7 +129,6 @@ The first four tools set up and maintain the [Veracode GitHub Workflow Integrati
 | Workflow-App-Upstream-Sync | 3.10+ | None | Fine-grained PAT: Contents, Pull requests, Workflows read/write; git |
 | GitLab-Workflow-App-Bulk-Scan-Trigger | 3.9+ | Only for profile checks | GitLab token, Reporter (Maintainer to enable Issues) |
 | Veracode-Jenkins-Bulk-Integration | n/a | API credentials, SCA agent token | Jenkins with Docker agents, GitHub PAT with `repo` and `read:org` |
-| Veracode-Pipeline-Inject | 3.9+ | Repo secrets `VERACODE_API_ID`, `VERACODE_API_KEY`, `SRCCLR_API_TOKEN` | GitHub token with `workflow` scope |
 | pipeline-examples | n/a | API credentials, SCA agent token | Java 8+ on the runner |
 | veracode-gitlab-scan-link | 3.10+ (runner image) | Results API | GitLab 17.0+ (16.11+ via `include: project`) |
 | Veracode-baseline-and-mitigation-management-for-pipeline-scans | n/a | API credentials | Baseline repo, fine-grained token with write access to it |
@@ -178,7 +175,6 @@ flowchart LR
 
 - **IaC findings:** IaC-Extract is for one-off exports. IaC-Mitigation-Tracker tracks findings over time and handles mitigations.
 - **Findings exports:** All-Findings-Extract is the complete per-finding export. The Portfolio Report is faster but only sees findings updated in the last six months.
-- **Per-repo scan detection:** Pipeline-Inject reuses per-Lang-Override's detection, so both tools agree on which scans fit each repo.
 
 ## Limitations
 
