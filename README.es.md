@@ -26,6 +26,7 @@ Esta página reúne scripts, plantillas de CI y complementos de GitHub Actions p
 | Fallar las PR solo por hallazgos nuevos o por encima de una severidad | [Gestión de baselines](https://github.com/ancient-cthulhu/Veracode-baseline-and-mitigation-management-for-pipeline-scans), [PR-Break-on-Severity](https://github.com/ancient-cthulhu/Workflow-App-PR-Break-on-Severity) |
 | Mostrar los hallazgos a los desarrolladores dentro de sus PR | [PDF-Report-Helper](https://github.com/ancient-cthulhu/Workflow-App-PDF-Report-Helper) (GitHub), [Bitbucket-Code-Insights](https://github.com/ancient-cthulhu/Veracode-Bitbucket-Code-Insights) (Bitbucket) |
 | Llevar todos los hallazgos a una hoja de cálculo | [Veracode-All-Findings-Extract](https://github.com/ancient-cthulhu/Veracode-All-Findings-Extract) |
+| Descargar informes PDF de Veracode de muchas aplicaciones, o adjuntar uno a cada release | [Veracode-PDF-Report-Fetcher](https://github.com/ancient-cthulhu/Veracode-PDF-Report-Fetcher) |
 | Saber por qué los escaneos están incompletos o mal empaquetados | [bulk-scan-health-py](https://github.com/ancient-cthulhu/bulk-scan-health-py) |
 | Publicar un SBOM y un VEX para una release | [De SBOM a VEX](#cómo-encajan-las-herramientas) |
 | Ordenar los proyectos de SCA por agente (vinculación, rama por defecto) | [SCA-Project-Auto-Linker](https://github.com/ancient-cthulhu/Veracode-SCA-Project-Auto-Linker), [SCA-AB-project-default-branch](https://github.com/ancient-cthulhu/Veracode-SCA-AB-project-default-branch) |
@@ -90,6 +91,7 @@ Las cuatro primeras herramientas configuran y mantienen la [Veracode GitHub Work
 |---|---|---|---|
 | [Veracode-All-Findings-Extract](https://github.com/ancient-cthulhu/Veracode-All-Findings-Extract) | Exporta los hallazgos de SAST, DAST, SCA, pruebas manuales e IaC a un único CSV, con un ID estable por hallazgo. Cada ejecución se marca `COMPLETE` o `INCOMPLETE` y va acompañada de un CSV de conciliación. | CLI | Solo lectura |
 | [Veracode-Reporting-API-Portfolio-Report](https://github.com/ancient-cthulhu/Veracode-Reporting-API-Portfolio-Report) | Un resumen del portafolio y varios CSV a partir de un informe de hallazgos y otro de escaneos de la Reporting API. | CLI | Solo lectura |
+| [Veracode-PDF-Report-Fetcher](https://github.com/ancient-cthulhu/Veracode-PDF-Report-Fetcher) | Descarga los informes Custom PDF de Veracode de las aplicaciones elegidas por nombre, colección, patrón, equipo, unidad de negocio o etiqueta, con presets de secciones. Menús interactivos o flags para CI, y workflows de GitHub Actions para un paquete mensual y un informe por release. | CLI | Solo lectura |
 | [Veracode-Simple-Scan-Compare](https://github.com/ancient-cthulhu/Veracode-Simple-Scan-Compare) | Una fila por aplicación: hallazgos Critical/High de SAST y SCA en sus dos últimos escaneos de política, la diferencia y la tendencia. | CLI | Solo lectura |
 | [bulk-scan-health-py](https://github.com/ancient-cthulhu/bulk-scan-health-py) | Versión en Python de `scan_health` de Veracode con sus 31 comprobaciones, para un tenant, una aplicación o un escaneo. Encuentra y prioriza problemas de empaquetado y configuración. Salida en HTML, Excel, CSV, JSON o Markdown. | CLI | Solo lectura |
 
@@ -137,6 +139,7 @@ Las cuatro primeras herramientas configuran y mantienen la [Veracode GitHub Work
 | Veracode-Bitbucket-Code-Insights | 3.10+ | Results API (+ Upload and Scan API para el paso de escaneo) | Token de Bitbucket |
 | Veracode-All-Findings-Extract | 3.9+ | Results API, o Reviewer / Security Lead | Ninguno |
 | Veracode-Reporting-API-Portfolio-Report | 3.10+ | Rol Reporting API, con la Reporting API habilitada por el soporte de Veracode | Ninguno |
+| Veracode-PDF-Report-Fetcher | 3.9+ | Results API, o Executive / Reviewer / Security Lead | Ninguno (no disponible en la región US Federal) |
 | Veracode-Simple-Scan-Compare | 3.9+ | Results API, o Reviewer / Security Lead | Ninguno |
 | bulk-scan-health-py | 3.11+ | Reviewer / Security Lead (Results API para cuentas de servicio) | Ninguno |
 | Veracode-IaC-Extract | 3.9+ | Reviewer con acceso a Container/IaC | Ninguno |
@@ -175,6 +178,7 @@ flowchart LR
 
 - **Hallazgos de IaC:** IaC-Extract sirve para exportaciones puntuales. IaC-Mitigation-Tracker sigue los hallazgos en el tiempo y gestiona mitigaciones.
 - **Exportaciones de hallazgos:** All-Findings-Extract es la exportación completa por hallazgo. El Portfolio Report es más rápido, pero solo ve los hallazgos actualizados en los últimos seis meses.
+- **Informes PDF:** PDF-Report-Fetcher descarga el Custom PDF de Veracode del último escaneo de política publicado de cada aplicación. PDF-Report-Helper genera su propio PDF a partir de los resultados de CI de una pull request.
 
 ## Limitaciones
 
@@ -183,6 +187,7 @@ flowchart LR
 - La Reporting API solo devuelve objetos actualizados en los últimos seis meses, así que los recuentos de backlog del Portfolio Report son un mínimo, no un total.
 - La Veracode Workflow App se instala a mano en cada organización de GitHub. Ninguna API puede instalarla.
 - La SBOM API necesita un escaneo de los últimos 13 meses. Las aplicaciones más antiguas no devuelven SBOM.
+- La Custom PDF API informa sobre el último escaneo de política publicado de cada aplicación (sin sandboxes) y no está disponible en la región US Federal.
 
 ## Soporte
 

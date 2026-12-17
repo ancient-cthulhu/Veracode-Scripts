@@ -26,6 +26,7 @@ This page gives you scripts, CI templates and GitHub Actions add-ons that roll o
 | Fail PRs only on new findings, or above a severity | [Baseline management](https://github.com/ancient-cthulhu/Veracode-baseline-and-mitigation-management-for-pipeline-scans), [PR-Break-on-Severity](https://github.com/ancient-cthulhu/Workflow-App-PR-Break-on-Severity) |
 | Show findings to developers inside their PRs | [PDF-Report-Helper](https://github.com/ancient-cthulhu/Workflow-App-PDF-Report-Helper) (GitHub), [Bitbucket-Code-Insights](https://github.com/ancient-cthulhu/Veracode-Bitbucket-Code-Insights) (Bitbucket) |
 | Get every finding into a spreadsheet | [Veracode-All-Findings-Extract](https://github.com/ancient-cthulhu/Veracode-All-Findings-Extract) |
+| Download Veracode PDF reports for many apps, or attach one to each release | [Veracode-PDF-Report-Fetcher](https://github.com/ancient-cthulhu/Veracode-PDF-Report-Fetcher) |
 | Find out why scans are incomplete or poorly packaged | [bulk-scan-health-py](https://github.com/ancient-cthulhu/bulk-scan-health-py) |
 | Publish an SBOM and VEX for a release | [SBOM to VEX](#how-the-tools-fit-together) |
 | Clean up SCA agent projects (linking, default branch) | [SCA-Project-Auto-Linker](https://github.com/ancient-cthulhu/Veracode-SCA-Project-Auto-Linker), [SCA-AB-project-default-branch](https://github.com/ancient-cthulhu/Veracode-SCA-AB-project-default-branch) |
@@ -90,6 +91,7 @@ The first four tools set up and maintain the [Veracode GitHub Workflow Integrati
 |---|---|---|---|
 | [Veracode-All-Findings-Extract](https://github.com/ancient-cthulhu/Veracode-All-Findings-Extract) | Exports SAST, DAST, SCA, manual and IaC findings to one CSV with a stable ID per finding. Each run is marked `COMPLETE` or `INCOMPLETE`, with a reconciliation CSV. | CLI | Read-only |
 | [Veracode-Reporting-API-Portfolio-Report](https://github.com/ancient-cthulhu/Veracode-Reporting-API-Portfolio-Report) | A portfolio summary plus CSVs from one Reporting API findings report and one scans report. | CLI | Read-only |
+| [Veracode-PDF-Report-Fetcher](https://github.com/ancient-cthulhu/Veracode-PDF-Report-Fetcher) | Downloads Veracode Custom PDF reports for apps picked by name, collection, pattern, team, business unit or tag, with section presets. Interactive menus or CI flags, plus GitHub Actions workflows for a monthly pack and per-release reports. | CLI | Read-only |
 | [Veracode-Simple-Scan-Compare](https://github.com/ancient-cthulhu/Veracode-Simple-Scan-Compare) | One row per app: Critical/High SAST and SCA counts in its last two policy scans, the change, and the trend. | CLI | Read-only |
 | [bulk-scan-health-py](https://github.com/ancient-cthulhu/bulk-scan-health-py) | Python port of Veracode's `scan_health` with all 31 checks, for a tenant, an app or a single scan. Finds and ranks packaging and configuration problems. Outputs HTML, Excel, CSV, JSON or Markdown. | CLI | Read-only |
 
@@ -144,6 +146,7 @@ flowchart LR
 
 - **IaC findings:** IaC-Extract is for one-off exports. IaC-Mitigation-Tracker tracks findings over time and handles mitigations.
 - **Findings exports:** All-Findings-Extract is the complete per-finding export. The Portfolio Report is faster but only sees findings updated in the last six months.
+- **PDF reports:** PDF-Report-Fetcher downloads Veracode's Custom PDF for each app's latest policy scan. PDF-Report-Helper builds its own PDF from the CI scan results of a pull request.
 
 ## Limitations
 
@@ -152,6 +155,7 @@ flowchart LR
 - The Reporting API only returns objects updated in the last six months, so Portfolio Report backlog counts are a minimum, not a total.
 - The Veracode Workflow App must be installed in each GitHub org by hand. No API can install it.
 - The SBOM API needs a scan from the last 13 months. Older applications return no SBOM.
+- The Custom PDF API reports on an application's latest published policy scan (no sandboxes) and isn't available in the US Federal region.
 
 ## Support
 
