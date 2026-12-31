@@ -33,16 +33,16 @@ En organizaciones con SAML SSO, autoriza cada token en cada organización.
 ```bash
 git clone https://github.com/ancient-cthulhu/Workflow-App-Bulk-Enterprise-Integration
 cd Workflow-App-Bulk-Enterprise-Integration
-pip install requests PyYAML veracode-api-signing pynacl
+pip install -r requirements.txt
 
 # Solo lectura. Genera out/orgs.txt, out/teams_map.csv y los informes
 export GITHUB_TOKEN="..."
-python script.py --enterprise YOUR-ENTERPRISE
+python bulk_integrator.py --dry-run --enterprise YOUR-ENTERPRISE
 
 # Si los equipos de Veracode no se llaman como las organizaciones, edita antes out/teams_map.csv
 export VERACODE_API_ID="..." VERACODE_API_KEY="..."         # Administrator humano
 export VERACODE_SA_API_ID="..." VERACODE_SA_API_KEY="..."   # cuenta de servicio
-python script.py --apply --enterprise YOUR-ENTERPRISE \
+python bulk_integrator.py --apply --enterprise YOUR-ENTERPRISE \
   --import-repo --set-teams-file out/teams_map.csv \
   --create-teams --set-secrets --link-teams-to-workspaces
 ```
